@@ -1,0 +1,10 @@
+#!/usr/bin/env python
+# Links in the static libraries CMake built: the extension, then the godot-cpp it was built on
+Import("env")
+Import("env_modules")
+
+if not env["extension_libraries"]:
+    print("static_extension: build through CMake (see README.md), which passes extension_libraries")
+    Exit(255)
+env_modules.Clone().add_source_files(env.modules_sources, "register_types.cpp")
+env.Append(LIBS=[File(path) for path in env["extension_libraries"].split(",")])

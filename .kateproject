@@ -1,0 +1,28 @@
+{
+    "name": "Godot Module-Extension wrapper Template",
+    "files": [ { "git": 1 } ],
+    "build": {
+        "directory": ".",
+        "default_target": "debug",
+        "clean_target": "clean",
+        "targets": [
+            { "name": "debug", "build_cmd": "cmake --workflow --preset debug", "run_cmd": "cmake --build build/debug --target run" },
+            { "name": "release", "build_cmd": "cmake --workflow --preset release" },
+            { "name": "web debug", "build_cmd": "cmake --workflow --preset web-debug" },
+            { "name": "web release", "build_cmd": "cmake --workflow --preset web-release" },
+            { "name": "clean", "build_cmd": "cmake -E rm -rf build compile_commands.json" }
+        ]
+    },
+    "dap": {
+        "gdb": {
+            "configurations": {
+                "attach (pid)": { "request": { "command": "attach", "pid": "${pid|int}" } }
+            }
+        },
+        "lldb-dap": {
+            "configurations": {
+                "attach (pid)": { "request": { "command": "attach", "pid": "${pid|int}" } }
+            }
+        }
+    }
+}

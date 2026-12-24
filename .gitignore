@@ -1,0 +1,7 @@
+build/
+compile_commands.json
+project/.godot/
+# what SCons leaves beside the module
+module/**/*.o
+module/**/*.obj
+__pycache__/
