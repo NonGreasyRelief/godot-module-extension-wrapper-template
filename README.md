@@ -48,3 +48,7 @@ For the debugger it adds `attach (pid)` to Kate's `gdb` and `lldb-dap` profiles.
 ## Moving to another Godot
 
 Check out the new version in `godot/` and the godot-cpp commit that matches it in `godot-cpp/`. Then set `GODOTCPP_API_VERSION` in `CMakePresets.json` to that version.
+
+## License
+
+MIT, in `LICENSE`. Godot and godot-cpp keep their own licenses.
