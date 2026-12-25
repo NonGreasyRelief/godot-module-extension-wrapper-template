@@ -11,19 +11,51 @@ Write C++ as a GDExtension and compile it straight into Godot: into the editor a
 | `project/` | a GDScript project whose `main.gd` extends `Example` |
 | `cmake/` | the web toolchain, and the script that merges the compile commands |
 
+## Getting started
+
+### 1. Install the tools
+
+- Git
+- CMake 3.25 or later
+- Ninja
+- Python 3
+- SCons: `pip install scons`
+- A C++ compiler:
+  - **Windows:** MinGW. Install [MSYS2](https://www.msys2.org), run `pacman -S mingw-w64-x86_64-toolchain` in its shell, and add `C:\msys64\mingw64\bin` to PATH.
+  - **Linux:** GCC or Clang, plus the packages in [Godot's Linux build guide](https://docs.godotengine.org/en/latest/engine_details/development/compiling/compiling_for_linuxbsd.html).
+- For web builds only: [emsdk](https://emscripten.org/docs/getting_started/downloads.html), on PATH or set in `EMSDK`
+
+### 2. Clone it with its submodules
+
+To start your own project, press **Use this template** on GitHub and clone the repo it makes, with your URL in place of this one.
+
+```
+git clone --recurse-submodules --shallow-submodules https://github.com/NonGreasyRelief/godot-module-extension-wrapper-template.git
+cd godot-module-extension-wrapper-template
+```
+
+If you cloned without the submodules, `godot/` and `godot-cpp/` are empty. Fill them from the repo's root:
+
+```
+git submodule update --init --recursive --depth 1
+```
+
+### 3. Build the editor and open the sample
+
+```
+cmake --workflow --preset debug
+cmake --build build/debug --target run
+```
+
+The first build compiles the whole engine, so it takes a while and several GB of disk. Press F5 in the editor: the output panel prints a greeting from C++.
+
+Your own code goes in `extension/src/`. Register each new class in `register_types.cpp`, then run the first command again.
+
 ## How it builds
 
 CMake builds `extension/src` and godot-cpp as static libraries. It then runs SCons on `godot/` with `custom_modules=module` and passes it those two libraries. Each build writes `compile_commands.json` at the root, covering your code, the module and the engine, where clangd finds it.
 
-## Get it
-
-```
-git clone --recurse-submodules --shallow-submodules <this repo>
-```
-
-You need CMake 3.25 or later, Ninja, Python, SCons and a C++ compiler. On Windows that's MinGW (MSYS2's `mingw-w64-x86_64-toolchain`). For the web you also need emsdk, either on PATH or set in `EMSDK`.
-
-## Build
+## Presets
 
 | Preset | Builds | Then |
 |---|---|---|
