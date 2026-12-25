@@ -4,8 +4,8 @@ Write C++ as a GDExtension and compile it straight into Godot: into the editor a
 
 | Folder | What |
 |---|---|
-| `godot/` | Godot's source, a submodule, pinned to 4.8-rc1 |
-| `godot-cpp/` | the C++ bindings, a submodule, pinned to the commit that matches it |
+| `godot/` | Godot's source, a submodule, pinned to 4.8-stable |
+| `godot-cpp/` | the C++ bindings, a submodule, pinned to 10.0.1-stable, which matches it |
 | `extension/src/` | your C++: `Example`, and `register_types.cpp`, which registers your classes |
 | `module/static_extension/` | a small engine module that links the extension in and starts it, as the engine would start one from a library |
 | `project/` | a GDScript project whose `main.gd` extends `Example` |
